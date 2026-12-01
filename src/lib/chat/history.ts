@@ -21,6 +21,15 @@ async function withChatOwner<T>(work: (tx: DbTransaction, ownerId: string) => Pr
   });
 }
 
+export function loadLatestConversation() {
+  return withChatOwner(async (tx, ownerId) => {
+    const [latest] = await tx.select({ id: chatConversations.id, title: chatConversations.title })
+      .from(chatConversations).where(eq(chatConversations.ownerId, ownerId))
+      .orderBy(desc(chatConversations.updatedAt), desc(chatConversations.id)).limit(1);
+    return latest;
+  });
+}
+
 export function loadChat(id?: string) {
   return withChatOwner(async (tx, ownerId) => {
     const history = await tx.select().from(chatConversations)
