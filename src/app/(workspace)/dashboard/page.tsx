@@ -58,19 +58,24 @@ export default async function Dashboard() {
 
   return <div className="page-wrap space-y-6">
     <header className="page-heading dashboard-heading">
-      <h1>Your knowledge workspace</h1>
+      <h1>Your workspace</h1>
       <p>Capture an idea or pick up where you left off.</p>
       <div className="dashboard-actions" aria-label="Quick actions">
         <CreateNoteButton label="New note" />
         {references ? <ReferenceCaptureForm collections={references.collections} tags={references.tags} />
           : <Link className="secondary-link" href="/references">Open References</Link>}
+        {notes?.length === 0 && references?.items.length === 0 && <Link className="text-link" href="/notes/import">Import Markdown</Link>}
       </div>
     </header>
     {resume && <section aria-labelledby="resume-work" className="dashboard-resume rounded-xl border border-border bg-card p-4">
       <h2 className="font-semibold" id="resume-work">Resume recent work</h2>
       <Link className="text-link wrap-anywhere" href={resume.href} prefetch={false}>{resume.title || "Untitled"}</Link>
     </section>}
-    <section className="space-y-2 rounded-xl border border-border bg-card p-4" aria-labelledby="dashboard-chat">
+    <div className="grid gap-4 md:grid-cols-2">
+      <RecentSection type="notes" items={notes} />
+      <RecentSection type="references" items={references?.items} />
+    </div>
+    <section className="dashboard-chat space-y-2 rounded-xl border border-border bg-card p-4" aria-labelledby="dashboard-chat">
       <h2 className="font-semibold" id="dashboard-chat">AI Chat</h2>
       <Link className="text-link wrap-anywhere" prefetch={false} href={latestChat ? `/chat?id=${latestChat.id}` : "/chat"}>
         {latestChat ? `Resume conversation: ${latestChat.title}` : "Open chat"}
@@ -78,9 +83,5 @@ export default async function Dashboard() {
       {latestChat === null && <div role="alert"><p>Recent conversation could not be loaded.</p><ReferenceRetryButton /></div>}
       {!answersEnabled && <p className="text-muted-foreground">Questions can be saved. AI answers are unavailable.</p>}
     </section>
-    <div className="grid gap-4 md:grid-cols-2">
-      <RecentSection type="notes" items={notes} />
-      <RecentSection type="references" items={references?.items} />
-    </div>
   </div>;
 }
