@@ -1,5 +1,9 @@
 # Project status
 
+## Workspace forms accessibility — 2026-12-01
+
+Updated Knowledge search semantics, reference capture, note fields, account confirmation, chat speaker labels and Markdown preview navigation. A local fixture exercising real workspace components passed the selected axe rules across mobile Cosmic, tablet Minimal Light and desktop Minimal Dark. Browser checks covered filters, import preview, dialog keyboard dismissal and URL focus. All 30 unit tests, lint, build and typecheck passed. Manual screen-reader and live signed-in acceptance remain open.
+
 ## Dashboard accessibility review — 2026-12-01
 
 Fixed the collapsed sidebar home link name, Minimal Light foreground contrast, and shared button transitions. Chrome axe checks against the dashboard fixture reported zero WCAG A/AA rule violations in the three tested viewport/theme combinations. The mobile More sheet opened from the keyboard and Escape returned focus to its trigger. Live account workflows remain a separate acceptance step.

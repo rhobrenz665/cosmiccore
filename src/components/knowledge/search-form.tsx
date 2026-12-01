@@ -32,11 +32,11 @@ export function KnowledgeSearchForm({ query, type, collectionId, tagIds, sort, v
   ];
 
   return (
-    <form action="/knowledge" method="get" className="space-y-4 rounded-xl border border-border bg-card p-4">
+    <form role="search" aria-label="Knowledge" action="/knowledge" method="get" className="space-y-4 rounded-xl border border-border bg-card p-4">
       <div className="flex flex-wrap items-end gap-2">
         <label className="min-w-40 flex-1 space-y-1">
           <span className="font-medium">Search notes and references</span>
-          <input type="search" name="q" defaultValue={query} className={control} />
+          <input type="search" enterKeyHint="search" name="q" defaultValue={query} className={control} />
         </label>
         <Button className="min-h-11" type="submit">Search</Button>
       </div>

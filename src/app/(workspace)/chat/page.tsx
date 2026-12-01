@@ -32,8 +32,8 @@ export default async function Chat({ searchParams }: {
         {error && <p role="alert">The question could not be saved. Check its length and available chat storage.</p>}
         <ol className="space-y-3">
           {turns.map(turn => <li key={turn.id} className="whitespace-pre-wrap break-words">
-            <p className="chat-question">{turn.question}</p>
-            {turn.answer && <p>{turn.answer}</p>}
+            <p className="chat-question"><span className="sr-only">Your question: </span>{turn.question}</p>
+            {turn.answer && <p><span className="sr-only">AI answer: </span>{turn.answer}</p>}
             {turn.sources.map((source, index) => <p key={index}>
               {source.href ? <Link className="underline" href={source.href}>
                 {source.title || `Untitled ${source.kind}`} <span className="text-xs">({source.kind})</span>
