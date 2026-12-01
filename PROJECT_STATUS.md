@@ -1,5 +1,11 @@
 # Project status
 
+## Current mode — development build — 2026-12-01
+
+The existing shared shell already includes Cosmic planet artwork, dashboard actions, desktop navigation, a mobile navigation sheet and theme tokens. Commit e229e75 refines the Minimal Light and Dark dashboard heading and active sidebar link and adjusts narrow-screen action sizing and keyboard focus.
+
+BUILD-01 through BUILD-11 have implementation checkpoints. The outstanding lexical paraphrase target and interrupted-answer partial output require product decisions. Resume with theme and mobile review when testing is requested. The release checklist, production settings and one-time production reset remain release-phase work. Tests, browser checks and acceptance were deferred for this batch.
+
 ## Latest checkpoint — production release testing — 2026-11-28
 
 Production Google sign-in passed after credential rotation. The production migration journal contains all 11 migrations through 0010. With temporary global limits configured, Safari verified note creation, autosave after reload, Knowledge search and a single-note Markdown download. Signed-out users were redirected from protected pages and received 401 for export endpoints. A second signed-in account could not find, open or individually export the synthetic test note, and its ZIP excluded that note.
@@ -8,7 +14,7 @@ Hosted AI is enabled in production. Safari verified default unchecked consent in
 
 ## Local release testing — 2026-11-27
 
-**Current mode: release verification.** GitHub `development` is the integration branch. Reviewed changes advance to `main` for production. Settings now explains what chat and note answers send to Groq. All 30 automated tests, lint, the optimized build, and typecheck passed on 2026-11-27.
+**Mode at this checkpoint: release verification.** GitHub `development` is the integration branch. Reviewed changes advance to `main` for production. Settings now explains what chat and note answers send to Groq. All 30 automated tests, lint, the optimized build, and typecheck passed on 2026-11-27.
 
 **Safari:** The signed-in test account showed the updated Settings disclosure. The existing test conversation showed matching Groq consent wording with the checkbox unchecked by default.
 
