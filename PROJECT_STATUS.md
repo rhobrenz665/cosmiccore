@@ -1,5 +1,9 @@
 # Project status
 
+## Development validation — 2026-12-01
+
+Commit 0cd7f40 passed 30 unit tests, lint, typecheck and optimized build with placeholder database and Auth configuration. Six protected workspace routes redirected signed-out visitors, note export returned 401 and dashboard artwork loaded. Chrome rendered sign-in and an isolated dashboard fixture with long titles without horizontal overflow at 320, 390 and 1440 pixels in Cosmic, Minimal Light and Minimal Dark. The dashboard fixture used real shell and dashboard components with synthetic data. Live sign-in, database acceptance and hosted AI require development environment access. Neon returned project-not-found for the documented development project.
+
 ## Current mode — development build — 2026-12-01
 
 Workspace design batch: recent work and capture lead the responsive dashboard, with an import shortcut for empty accounts and conversation access following recent items. Minimal Light uses a warmer canvas. The editor, keyboard focus, Knowledge view selector, Settings spacing and Chat presentation share theme tokens. Available citations display the title of the authorized matching source revision. Visual, browser and automated checks remain deferred; review all three appearances and narrow layouts when requested.
