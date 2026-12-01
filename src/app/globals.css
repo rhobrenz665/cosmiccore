@@ -471,3 +471,27 @@ html[data-appearance="cosmic"] .dashboard-heading p { color: var(--muted-foregro
   }
   .mobile-link[data-current-section] { color: var(--primary); background: var(--accent); }
 }
+
+/* Minimal uses the same dashboard actions and navigation in both color schemes. */
+html[data-appearance="minimal"] .dashboard-heading {
+  padding: clamp(20px, 4vw, 44px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+html[data-appearance="minimal"] .dashboard-heading h1 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+html[data-appearance="minimal"] .sidebar-link[aria-current="page"] {
+  background: var(--sidebar-accent);
+  color: var(--sidebar-accent-foreground);
+}
+@media (max-width: 480px) {
+  .dashboard-actions { align-items: stretch; }
+  .dashboard-actions > * { flex: 1 1 9rem; min-width: 0; }
+  .dashboard-actions > form > button { width: 100%; }
+  .mobile-link:focus-visible { outline-offset: -3px; }
+}
