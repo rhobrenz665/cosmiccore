@@ -1,5 +1,9 @@
 # Project status
 
+## Dashboard accessibility review — 2026-12-01
+
+Fixed the collapsed sidebar home link name, Minimal Light foreground contrast, and shared button transitions. Chrome axe checks against the dashboard fixture reported zero WCAG A/AA rule violations in the three tested viewport/theme combinations. The mobile More sheet opened from the keyboard and Escape returned focus to its trigger. Live account workflows remain a separate acceptance step.
+
 ## Dashboard polish — 2026-12-01
 
 New note is the primary dashboard action. Add reference uses an outlined trigger here, and compact mobile spacing makes recent work easier to reach. Lint, typecheck and optimized build passed with placeholder local configuration. The dashboard fixture rendered in Chrome at 320, 390 and 1440 pixels in Cosmic, Minimal Light and Minimal Dark without horizontal overflow. Live signed-in acceptance remains pending.
