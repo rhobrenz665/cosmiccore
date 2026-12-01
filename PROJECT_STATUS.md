@@ -1,5 +1,9 @@
 # Project status
 
+## Retrieval release decision — 2026-12-01
+
+The owner approved keyword retrieval for MVP. Semantic retrieval is a post-MVP follow-up in the [implementation backlog](docs/01-product/implementation-backlog.md). Partial-output scope and configured development acceptance remain open.
+
 ## Local database acceptance — 2026-12-01
 
 Applied all eleven SQL migrations to a disposable PostgreSQL instance and ran the application transaction driver through a loopback WebSocket proxy. All seven checks passed: transactions, ownership, mutations, final database acceptance, Trash lifecycle, retrieval lifecycle and note-answer quotas. For the three endpoint-pinned scripts, temporary copies targeted only the disposable instance; the assertions and checked-in scripts were unchanged. Lexical retrieval scored exact 12/12, question 6/6, no-match 3/3 and paraphrase 0/3. Live development Google sign-in and provider-backed acceptance still require configured access.
@@ -16,7 +20,7 @@ Dashboard feature batch: the dashboard links directly to the most recently updat
 
 The existing shared shell already includes Cosmic planet artwork, dashboard actions, desktop navigation, a mobile navigation sheet and theme tokens. Commit e229e75 refines the Minimal Light and Dark dashboard heading and active sidebar link and adjusts narrow-screen action sizing and keyboard focus.
 
-BUILD-01 through BUILD-11 have implementation checkpoints. The outstanding lexical paraphrase target and interrupted-answer partial output require product decisions. Resume with theme and mobile review when testing is requested. The release checklist, production settings and one-time production reset remain release-phase work. Tests, browser checks and acceptance were deferred for this batch.
+BUILD-01 through BUILD-11 have implementation checkpoints. Interrupted-answer partial output still requires a product decision. Resume with theme and mobile review when testing is requested. The release checklist, production settings and one-time production reset remain release-phase work. Tests, browser checks and acceptance were deferred for this batch.
 
 ## Latest checkpoint — production release testing — 2026-11-28
 
