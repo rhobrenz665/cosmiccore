@@ -405,7 +405,7 @@ html[data-appearance="cosmic"] .sidebar-link[aria-current="page"] {
 .dashboard-heading h1, .dashboard-heading p { margin: 0; }
 .dashboard-actions, .dashboard-resume, .note-editor-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .dashboard-actions { margin-top: 12px; }
-.dashboard-actions > a, .dashboard-actions button { min-height: 44px; }
+.dashboard-actions > a, .dashboard-actions > button, .dashboard-actions .create-note-action > button { min-height: 44px; }
 .dashboard-resume { justify-content: space-between; }
 html[data-appearance="cosmic"] .dashboard-heading {
   min-height: 232px;
@@ -419,7 +419,7 @@ html[data-appearance="cosmic"] .dashboard-heading {
   box-shadow: 0 14px 40px #07051365;
 }
 html[data-appearance="cosmic"] .dashboard-heading h1 {
-  max-inline-size: min(12ch, 60%);
+  max-inline-size: min(19ch, 68%);
   font-size: clamp(36px, 4.7vw, 58px);
   line-height: 1.06;
   text-wrap: balance;
@@ -437,8 +437,8 @@ html[data-appearance="cosmic"] .dashboard-heading p { color: var(--muted-foregro
   .mobile-brand { font-size: 14px; }
   html[data-appearance="cosmic"] .dashboard-heading {
     align-content: end;
-    min-height: 220px;
-    padding: 78px 20px 20px;
+    min-height: 196px;
+    padding: 44px 18px 16px;
     background-image: linear-gradient(180deg, #0b0b1818 12px, #0b0b18ef 102px, #0b0b18), var(--orbit-art);
     background-position: 75% center;
   }
@@ -492,7 +492,7 @@ html[data-appearance="minimal"] .sidebar-link[aria-current="page"] {
 @media (max-width: 480px) {
   .dashboard-actions { align-items: stretch; }
   .dashboard-actions > * { flex: 1 1 9rem; min-width: 0; }
-  .dashboard-actions > form > button { width: 100%; }
+  .dashboard-actions .create-note-action > button { width: 100%; }
   .mobile-link:focus-visible { outline-offset: -3px; }
 }
 
@@ -525,6 +525,11 @@ html[data-appearance="minimal"] .sidebar-link[aria-current="page"] {
 .page-wrap :is(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 .page-wrap section[aria-labelledby$="-settings"] { padding: clamp(1rem, 2.4vw, 1.75rem); }
 @media (max-width: 767px) {
-  .dashboard-heading + .dashboard-resume { margin-block-start: 1rem; }
+  .dashboard-page { padding-top: 16px; }
+  .dashboard-page > * + * { margin-block-start: 14px; }
+  .dashboard-heading { margin-block-end: 0; gap: 6px; }
+  .dashboard-actions { margin-top: 8px; }
+  .dashboard-resume { padding: 12px 14px; }
+  .dashboard-resume > .dashboard-resume-link { font-size: 1.125rem; }
   .chat-workspace nav ul { max-block-size: 10rem; overflow-y: auto; }
 }
