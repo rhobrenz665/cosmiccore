@@ -2,6 +2,8 @@
 
 ## Current mode — development build — 2026-12-01
 
+Workspace design batch: recent work and capture lead the responsive dashboard, with an import shortcut for empty accounts and conversation access following recent items. Minimal Light uses a warmer canvas. The editor, keyboard focus, Knowledge view selector, Settings spacing and Chat presentation share theme tokens. Available citations display the title of the authorized matching source revision. Visual, browser and automated checks remain deferred; review all three appearances and narrow layouts when requested.
+
 Dashboard feature batch: the dashboard links directly to the most recently updated owned conversation, opens Chat for a new account, explains configuration-disabled answers and offers retry when the chat summary query fails. The query projects one ID and title without loading turns or calling inference. Dashboard navigation now has an accessible loading state with reduced-motion support. Resume verification with populated, empty, disabled, error and loading states when requested. Tests and acceptance deferred.
 
 The existing shared shell already includes Cosmic planet artwork, dashboard actions, desktop navigation, a mobile navigation sheet and theme tokens. Commit e229e75 refines the Minimal Light and Dark dashboard heading and active sidebar link and adjusts narrow-screen action sizing and keyboard focus.
