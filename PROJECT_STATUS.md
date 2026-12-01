@@ -2,6 +2,8 @@
 
 ## Current mode — development build — 2026-12-01
 
+Dashboard feature batch: the dashboard links directly to the most recently updated owned conversation, opens Chat for a new account, explains configuration-disabled answers and offers retry when the chat summary query fails. The query projects one ID and title without loading turns or calling inference. Dashboard navigation now has an accessible loading state with reduced-motion support. Resume verification with populated, empty, disabled, error and loading states when requested. Tests and acceptance deferred.
+
 The existing shared shell already includes Cosmic planet artwork, dashboard actions, desktop navigation, a mobile navigation sheet and theme tokens. Commit e229e75 refines the Minimal Light and Dark dashboard heading and active sidebar link and adjusts narrow-screen action sizing and keyboard focus.
 
 BUILD-01 through BUILD-11 have implementation checkpoints. The outstanding lexical paraphrase target and interrupted-answer partial output require product decisions. Resume with theme and mobile review when testing is requested. The release checklist, production settings and one-time production reset remain release-phase work. Tests, browser checks and acceptance were deferred for this batch.
