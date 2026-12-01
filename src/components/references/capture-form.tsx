@@ -17,8 +17,8 @@ type SavedReference = {
   collectionId: string | null; tagIds: string[];
 };
 
-export function ReferenceCaptureForm({ collections, tags, first, reference }: {
-  collections: Choice[]; tags: Choice[]; first?: boolean; reference?: SavedReference;
+export function ReferenceCaptureForm({ collections, tags, first, reference, secondaryTrigger = false }: {
+  collections: Choice[]; tags: Choice[]; first?: boolean; reference?: SavedReference; secondaryTrigger?: boolean;
 }) {
   const router = useRouter();
   const id = useId();
@@ -89,7 +89,7 @@ export function ReferenceCaptureForm({ collections, tags, first, reference }: {
 
   return (
     <Sheet open={open} onOpenChange={openForm}>
-      <SheetTrigger render={<Button ref={trigger} size="lg" />}>
+      <SheetTrigger render={<Button ref={trigger} size="lg" variant={secondaryTrigger ? "outline" : "default"} />}>
         {reference ? <Pencil aria-hidden="true" /> : <Plus aria-hidden="true" />}{reference ? "Edit reference" : first ? "Save your first reference" : "Add reference"}
       </SheetTrigger>
       <SheetContent
