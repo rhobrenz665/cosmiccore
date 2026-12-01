@@ -1,5 +1,9 @@
 # Project status
 
+## Dashboard polish — 2026-12-01
+
+New note is the primary dashboard action. Add reference uses an outlined trigger here, and compact mobile spacing makes recent work easier to reach. Lint, typecheck and optimized build passed with placeholder local configuration. The dashboard fixture rendered in Chrome at 320, 390 and 1440 pixels in Cosmic, Minimal Light and Minimal Dark without horizontal overflow. Live signed-in acceptance remains pending.
+
 ## Retrieval release decision — 2026-12-01
 
 The owner approved keyword retrieval for MVP. Semantic retrieval is a post-MVP follow-up in the [implementation backlog](docs/01-product/implementation-backlog.md). Partial-output scope and configured development acceptance remain open.
