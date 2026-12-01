@@ -45,20 +45,23 @@ export function loadChat(id?: string) {
     const citations = turns.flatMap(citationsFor);
     const noteIds = citations.filter(source => source.kind === "note").map(source => source.sourceId);
     const referenceIds = citations.filter(source => source.kind === "reference").map(source => source.sourceId);
-    const currentNotes = noteIds.length ? await tx.select({ id: notes.id, revision: notes.revision }).from(notes)
+    const currentNotes = noteIds.length ? await tx.select({ id: notes.id, title: notes.title, revision: notes.revision }).from(notes)
       .where(and(eq(notes.ownerId, ownerId), isNull(notes.deletedAt), inArray(notes.id, noteIds))) : [];
-    const currentReferences = referenceIds.length ? await tx.select({ id: references.id, revision: references.revision }).from(references)
+    const currentReferences = referenceIds.length ? await tx.select({ id: references.id, title: references.title, revision: references.revision }).from(references)
       .where(and(eq(references.ownerId, ownerId), inArray(references.id, referenceIds))) : [];
     return { history, selected, turns: turns.map(turn => ({
       id: turn.id, question: turn.question, answer: turn.answer,
       attemptStatus: turn.attemptStatus === "active" && turn.attemptExpiresAt &&
         turn.attemptExpiresAt.getTime() <= Date.now() ? "interrupted" : turn.attemptStatus,
-      sources: citationsFor(turn).map(source => ({
-        kind: source.kind,
-        href: (source.kind === "note" ? currentNotes : currentReferences)
-          .some(current => current.id === source.sourceId && current.revision === source.revision)
-          ? `/${source.kind === "note" ? "notes" : "references"}/${source.sourceId}` : null,
-      })),
+      sources: citationsFor(turn).map(source => {
+        const records = source.kind === "note" ? currentNotes : currentReferences;
+        const record = records.find(item => item.id === source.sourceId && item.revision === source.revision);
+        return {
+          kind: source.kind,
+          title: record?.title,
+          href: record ? `/${source.kind === "note" ? "notes" : "references"}/${record.id}` : null,
+        };
+      }),
     })) };
   });
 }
