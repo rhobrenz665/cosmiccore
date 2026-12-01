@@ -1,3 +1,4 @@
+import { loadLatestConversation } from "@/lib/chat/history";
 import Link from "next/link";
 import { redirect, unstable_rethrow } from "next/navigation";
 import { CreateNoteButton } from "@/components/notes/create-note-button";
@@ -42,6 +43,12 @@ export default async function Dashboard() {
       <section className="note-state-card" role="alert"><h2>Dashboard could not be loaded</h2><p>Try again to load your workspace.</p><ReferenceRetryButton /></section>
     </div>;
   }
+  const latestChat = await loadLatestConversation().catch(error => {
+    unstable_rethrow(error);
+    if (error instanceof DataAccessError && error.code === "ACCOUNT_UNAVAILABLE") redirect("/auth/sign-in?error=account_unavailable");
+    return null;
+  });
+  const answersEnabled = process.env.COSMICCORE_CHAT_ANSWERS_ENABLED === "true" && Boolean(process.env.GROQ_API_KEY?.trim());
   const notes = data.notes.ok ? data.notes.data : undefined;
   const references = data.references.ok ? data.references.data : undefined;
   const note = notes?.[0];
@@ -63,6 +70,14 @@ export default async function Dashboard() {
       <h2 className="font-semibold" id="resume-work">Resume recent work</h2>
       <Link className="text-link wrap-anywhere" href={resume.href} prefetch={false}>{resume.title || "Untitled"}</Link>
     </section>}
+    <section className="space-y-2 rounded-xl border border-border bg-card p-4" aria-labelledby="dashboard-chat">
+      <h2 className="font-semibold" id="dashboard-chat">AI Chat</h2>
+      <Link className="text-link wrap-anywhere" prefetch={false} href={latestChat ? `/chat?id=${latestChat.id}` : "/chat"}>
+        {latestChat ? `Resume conversation: ${latestChat.title}` : "Open chat"}
+      </Link>
+      {latestChat === null && <div role="alert"><p>Recent conversation could not be loaded.</p><ReferenceRetryButton /></div>}
+      {!answersEnabled && <p className="text-muted-foreground">Questions can be saved. AI answers are unavailable.</p>}
+    </section>
     <div className="grid gap-4 md:grid-cols-2">
       <RecentSection type="notes" items={notes} />
       <RecentSection type="references" items={references?.items} />
