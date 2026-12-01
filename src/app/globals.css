@@ -146,7 +146,7 @@
 }
 html { color-scheme: light; }
 html.dark { color-scheme: dark; }
-body { min-width: 320px; font-family: Arial, Helvetica, sans-serif; }
+body { color: var(--foreground); background-color: var(--background); min-width: 320px; font-family: Arial, Helvetica, sans-serif; }
 *:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
 a, button { -webkit-tap-highlight-color: transparent; }
 .skip-link { position: fixed; z-index: 100; top: -100px; left: 12px; padding: 10px 16px; background: var(--primary); color: var(--primary-foreground); border-radius: 10px; }
