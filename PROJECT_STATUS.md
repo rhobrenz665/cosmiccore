@@ -1,5 +1,9 @@
 # Project status
 
+## Local database acceptance — 2026-12-01
+
+Applied all eleven SQL migrations to a disposable PostgreSQL instance and ran the application transaction driver through a loopback WebSocket proxy. All seven checks passed: transactions, ownership, mutations, final database acceptance, Trash lifecycle, retrieval lifecycle and note-answer quotas. For the three endpoint-pinned scripts, temporary copies targeted only the disposable instance; the assertions and checked-in scripts were unchanged. Lexical retrieval scored exact 12/12, question 6/6, no-match 3/3 and paraphrase 0/3. Live development Google sign-in and provider-backed acceptance still require configured access.
+
 ## Development validation — 2026-12-01
 
 Commit 0cd7f40 passed 30 unit tests, lint, typecheck and optimized build with placeholder database and Auth configuration. Six protected workspace routes redirected signed-out visitors, note export returned 401 and dashboard artwork loaded. Chrome rendered sign-in and an isolated dashboard fixture with long titles without horizontal overflow at 320, 390 and 1440 pixels in Cosmic, Minimal Light and Minimal Dark. The dashboard fixture used real shell and dashboard components with synthetic data. Live sign-in, database acceptance and hosted AI require development environment access. Neon returned project-not-found for the documented development project.
