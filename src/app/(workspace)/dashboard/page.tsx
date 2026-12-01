@@ -56,20 +56,20 @@ export default async function Dashboard() {
   const resume = note && (!reference || note.updatedOrder >= reference.updatedOrder)
     ? { ...note, href: `/notes/${note.id}` } : reference && { ...reference, href: `/references/${reference.id}` };
 
-  return <div className="page-wrap space-y-6">
+  return <div className="page-wrap dashboard-page space-y-6">
     <header className="page-heading dashboard-heading">
       <h1>Your workspace</h1>
       <p>Capture an idea or pick up where you left off.</p>
       <div className="dashboard-actions" aria-label="Quick actions">
         <CreateNoteButton label="New note" />
-        {references ? <ReferenceCaptureForm collections={references.collections} tags={references.tags} />
+        {references ? <ReferenceCaptureForm secondaryTrigger collections={references.collections} tags={references.tags} />
           : <Link className="secondary-link" href="/references">Open References</Link>}
         {notes?.length === 0 && references?.items.length === 0 && <Link className="text-link" href="/notes/import">Import Markdown</Link>}
       </div>
     </header>
     {resume && <section aria-labelledby="resume-work" className="dashboard-resume rounded-xl border border-border bg-card p-4">
       <h2 className="font-semibold" id="resume-work">Resume recent work</h2>
-      <Link className="text-link wrap-anywhere" href={resume.href} prefetch={false}>{resume.title || "Untitled"}</Link>
+      <Link className="dashboard-resume-link text-link wrap-anywhere" href={resume.href} prefetch={false}>{resume.title || "Untitled"}</Link>
     </section>}
     <div className="grid gap-4 md:grid-cols-2">
       <RecentSection type="notes" items={notes} />
