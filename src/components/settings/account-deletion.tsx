@@ -75,14 +75,14 @@ export function AccountDeletion({ enabled, returning }: { enabled: boolean; retu
         </AlertDialog.Trigger>
         <AlertDialog.Portal>
           <AlertDialog.Backdrop className="fixed inset-0 z-50 bg-black/50" />
-          <AlertDialog.Popup className="fixed top-1/2 left-1/2 z-50 w-[min(32rem,calc(100vw-2rem))] max-h-[90dvh] -translate-1/2 space-y-3 overflow-auto rounded-xl border border-border bg-popover p-5">
+          <AlertDialog.Popup className="fixed top-1/2 left-1/2 z-50 w-[min(32rem,calc(100vw-2rem))] max-h-[90dvh] -translate-1/2 space-y-3 overscroll-contain overflow-auto rounded-xl border border-border bg-popover p-5">
             <AlertDialog.Title className="text-lg font-semibold">Delete your CosmicCore account?</AlertDialog.Title>
             <AlertDialog.Description>
               {returning ? "Confirm only if you want immediate, permanent account deletion." : "Continue with the same Google account for a new sign-in session. You can cancel before the final confirmation."}
             </AlertDialog.Description>
             {returning && <label className="block space-y-1">
               <span>Type DELETE to confirm</span>
-              <input className="block w-full rounded-lg border border-input bg-background p-2" autoComplete="off"
+              <input className="block w-full rounded-lg border border-input bg-background p-2" name="confirmation" spellCheck={false} autoComplete="off"
                 disabled={busy} value={confirmation} onChange={(event) => setConfirmation(event.target.value)} />
             </label>}
             {message && <p role="alert">{message}</p>}

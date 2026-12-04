@@ -13,7 +13,7 @@ export default async function Chat({ searchParams }: {
   const { id, error } = await searchParams;
   const { history, selected, turns } = await loadChat(id);
   const enabled = process.env.COSMICCORE_CHAT_ANSWERS_ENABLED === "true" && Boolean(process.env.GROQ_API_KEY?.trim());
-  return <div className="page-wrap space-y-5">
+  return <div className="page-wrap chat-workspace space-y-5">
     <header className="page-heading"><h1>AI Chat</h1></header>
     <div className="grid gap-4 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]">
       <nav className="note-state-card" aria-label="Chat history">
@@ -32,11 +32,11 @@ export default async function Chat({ searchParams }: {
         {error && <p role="alert">The question could not be saved. Check its length and available chat storage.</p>}
         <ol className="space-y-3">
           {turns.map(turn => <li key={turn.id} className="whitespace-pre-wrap break-words">
-            <p>{turn.question}</p>
-            {turn.answer && <p>{turn.answer}</p>}
+            <p className="chat-question"><span className="sr-only">Your question: </span>{turn.question}</p>
+            {turn.answer && <p><span className="sr-only">AI answer: </span>{turn.answer}</p>}
             {turn.sources.map((source, index) => <p key={index}>
               {source.href ? <Link className="underline" href={source.href}>
-                Open source {index + 1} ({source.kind})
+                {source.title || `Untitled ${source.kind}`} <span className="text-xs">({source.kind})</span>
               </Link> : "Source changed or unavailable."}
             </p>)}
             {enabled && selected && !turn.answer && <AnswerForm conversationId={selected.id} turnId={turn.id} attemptStatus={turn.attemptStatus} />}

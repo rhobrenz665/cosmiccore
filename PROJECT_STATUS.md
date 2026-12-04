@@ -1,8 +1,48 @@
 # Project status
 
-## Latest checkpoint — local release testing — 2026-11-27
+## Workspace forms accessibility — 2026-12-01
 
-**Current mode: release verification.** GitHub `development` is the integration branch. Reviewed changes advance to `main` for production. Settings now explains what chat and note answers send to Groq. All 30 automated tests, lint, the optimized build, and typecheck passed on 2026-11-27.
+Updated Knowledge search semantics, reference capture, note fields, account confirmation, chat speaker labels and Markdown preview navigation. A local fixture exercising real workspace components passed the selected axe rules across mobile Cosmic, tablet Minimal Light and desktop Minimal Dark. Browser checks covered filters, import preview, dialog keyboard dismissal and URL focus. All 30 unit tests, lint, build and typecheck passed. Manual screen-reader and live signed-in acceptance remain open.
+
+## Dashboard accessibility review — 2026-12-01
+
+Fixed the collapsed sidebar home link name, Minimal Light foreground contrast, and shared button transitions. Chrome axe checks against the dashboard fixture reported zero WCAG A/AA rule violations in the three tested viewport/theme combinations. The mobile More sheet opened from the keyboard and Escape returned focus to its trigger. Live account workflows remain a separate acceptance step.
+
+## Dashboard polish — 2026-12-01
+
+New note is the primary dashboard action. Add reference uses an outlined trigger here, and compact mobile spacing makes recent work easier to reach. Lint, typecheck and optimized build passed with placeholder local configuration. The dashboard fixture rendered in Chrome at 320, 390 and 1440 pixels in Cosmic, Minimal Light and Minimal Dark without horizontal overflow. Live signed-in acceptance remains pending.
+
+## Retrieval release decision — 2026-12-01
+
+The owner approved keyword retrieval for MVP. Semantic retrieval is a post-MVP follow-up in the [implementation backlog](docs/01-product/implementation-backlog.md). Partial-output scope and configured development acceptance remain open.
+
+## Local database acceptance — 2026-12-01
+
+Applied all eleven SQL migrations to a disposable PostgreSQL instance and ran the application transaction driver through a loopback WebSocket proxy. All seven checks passed: transactions, ownership, mutations, final database acceptance, Trash lifecycle, retrieval lifecycle and note-answer quotas. For the three endpoint-pinned scripts, temporary copies targeted only the disposable instance; the assertions and checked-in scripts were unchanged. Lexical retrieval scored exact 12/12, question 6/6, no-match 3/3 and paraphrase 0/3. Live development Google sign-in and provider-backed acceptance still require configured access.
+
+## Development validation — 2026-12-01
+
+Commit 0cd7f40 passed 30 unit tests, lint, typecheck and optimized build with placeholder database and Auth configuration. Six protected workspace routes redirected signed-out visitors, note export returned 401 and dashboard artwork loaded. Chrome rendered sign-in and an isolated dashboard fixture with long titles without horizontal overflow at 320, 390 and 1440 pixels in Cosmic, Minimal Light and Minimal Dark. The dashboard fixture used real shell and dashboard components with synthetic data. Live sign-in, database acceptance and hosted AI require development environment access. Neon returned project-not-found for the documented development project.
+
+## Current mode — development build — 2026-12-01
+
+Workspace design batch: recent work and capture lead the responsive dashboard, with an import shortcut for empty accounts and conversation access following recent items. Minimal Light uses a warmer canvas. The editor, keyboard focus, Knowledge view selector, Settings spacing and Chat presentation share theme tokens. Available citations display the title of the authorized matching source revision. Visual, browser and automated checks remain deferred; review all three appearances and narrow layouts when requested.
+
+Dashboard feature batch: the dashboard links directly to the most recently updated owned conversation, opens Chat for a new account, explains configuration-disabled answers and offers retry when the chat summary query fails. The query projects one ID and title without loading turns or calling inference. Dashboard navigation now has an accessible loading state with reduced-motion support. Resume verification with populated, empty, disabled, error and loading states when requested. Tests and acceptance deferred.
+
+The existing shared shell already includes Cosmic planet artwork, dashboard actions, desktop navigation, a mobile navigation sheet and theme tokens. Commit e229e75 refines the Minimal Light and Dark dashboard heading and active sidebar link and adjusts narrow-screen action sizing and keyboard focus.
+
+BUILD-01 through BUILD-11 have implementation checkpoints. Interrupted-answer partial output still requires a product decision. Resume with theme and mobile review when testing is requested. The release checklist, production settings and one-time production reset remain release-phase work. Tests, browser checks and acceptance were deferred for this batch.
+
+## Latest checkpoint — production release testing — 2026-11-28
+
+Production Google sign-in passed after credential rotation. The production migration journal contains all 11 migrations through 0010. With temporary global limits configured, Safari verified note creation, autosave after reload, Knowledge search and a single-note Markdown download. Signed-out users were redirected from protected pages and received 401 for export endpoints. A second signed-in account could not find, open or individually export the synthetic test note, and its ZIP excluded that note.
+
+Hosted AI is enabled in production. Safari verified default unchecked consent in Notes and Chat, a grounded note answer with its excerpt, a chat refusal before indexing, and a grounded chat answer with a citation after indexing, including persistence after reload. A second signed-in account received Conversation unavailable from the owner’s direct chat link. The second account asked the same question in a separate conversation and received an insufficient-evidence response without the answer or citation. The owner approved clearing all app data and Neon Auth users and sessions. The reset and fresh migration have not run. Preflight identified 18 public tables, one Drizzle journal table, and nine provider-owned Neon Auth tables. See [release readiness](docs/07-deployment/release-readiness.md).
+
+## Local release testing — 2026-11-27
+
+**Mode at this checkpoint: release verification.** GitHub `development` is the integration branch. Reviewed changes advance to `main` for production. Settings now explains what chat and note answers send to Groq. All 30 automated tests, lint, the optimized build, and typecheck passed on 2026-11-27.
 
 **Safari:** The signed-in test account showed the updated Settings disclosure. The existing test conversation showed matching Groq consent wording with the checkbox unchecked by default.
 

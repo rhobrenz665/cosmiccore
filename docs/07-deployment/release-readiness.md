@@ -4,7 +4,7 @@ Status: In progress — local BUILD-11 checks pass; privacy disclosure and produ
 
 | Gate | Required evidence | Current state |
 |---|---|---|
-| Product baseline | Reviewed PRD, workflows, scope and first-feature specification | Review package exists; lexical paraphrase threshold and partial-output checkpoint scope still need an owner decision |
+| Product baseline | Reviewed PRD, workflows, scope and first-feature specification | Review package exists; keyword retrieval is approved for MVP; partial-output checkpoint scope still needs an owner decision |
 | Public Google auth | Own production OAuth configuration; callback/origin/session/logout tests; no invite restriction | Local Google sign-in and sequential test-account switching work. Production OAuth origins, credentials, session expiry/revocation, and host terms are unverified |
 | Isolation | Two-account denial tests for read/write/search/export/RAG/citations and cross-owner joins | Safari new-account checks denied direct access to a prior account's chat, note, and reference. Isolated DB checks passed ownership joins and retrieval filtering. A full authenticated read/write/search/export matrix remains incomplete |
 | Capture reliability | Reload durability, concurrent-edit conflict, stale-delete and interrupted save tests | Prior BUILD-04 local acceptance covers autosave/reload, stale conflicts, and database quota/retry races. Target-host interruption behavior remains unverified |
@@ -43,7 +43,7 @@ The full automated suite passed (30 tests). Isolated transaction, owner-isolatio
 
 The BUILD-05 purge script was not rerun on the populated acceptance database: its initial guard requires zero existing notes and quota rows before exercising a database-wide purge. It stopped before creating fixtures or invoking purge and changed no rows. The previous clean-database BUILD-05 acceptance result remains documented in [the build plan](../03-technical/build-05-step-plan.md).
 
-This evidence supports local MVP verification only. Production OAuth, host/deployment configuration, provider/account limits, production cleanup scheduling, monitoring and operational recovery remain open. The lexical paraphrase result is a product-quality decision, not a passing recall claim.
+This evidence supports local MVP verification only. Production OAuth, host/deployment configuration, provider/account limits, production cleanup scheduling, monitoring and operational recovery remain open. Keyword retrieval is the approved MVP scope. The 0/3 paraphrase result is the baseline for the post-MVP semantic search evaluation.
 
 ## Retest and disclosure finding — 2026-11-27
 

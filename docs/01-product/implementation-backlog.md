@@ -105,3 +105,7 @@ The next feature is BUILD-10 versioned source preparation and retrieval. Registe
 ### Note-first AI delivery adjustment
 
 The first chat interaction is **Ask about this note** in the editor. It reads the authorized saved revision directly, so its acceptance is independent of the broader lexical recall target. Start with a clearly labeled local source preview, then implement and verify a real answer through the approved provider boundary. Keep automatic library-wide retrieval as a follow-up proposal.
+
+## Post-MVP follow-up — semantic retrieval
+
+The owner approved existing keyword retrieval for MVP. Evaluate semantic retrieval after MVP: expand the labeled paraphrase, exact-match, and no-match corpus, agree on recall and false-positive targets, then compare approaches against the keyword baseline. Preserve owner isolation, current revisions and citation grounding. Select any embedding provider or storage change through a separate implementation decision.

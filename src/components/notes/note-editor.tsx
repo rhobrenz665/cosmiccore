@@ -265,12 +265,12 @@ export function NoteEditor({ aiEnabled, chatEnabled, indexedRevision, noteId, in
     <div className="note-editor-grid">
       <section id="note-edit-panel" className={`note-edit-panel${activeTab === "edit" ? " is-active" : ""}`} aria-label="Edit note">
         <label className="note-title-label" htmlFor="note-title">Title</label>
-        <input id="note-title" className="note-title-input" value={draft.title} maxLength={MAX_TITLE_CODE_POINTS * 2} onChange={(event) => updateDraft({ ...draftRef.current, title: event.target.value })} aria-invalid={titleError} aria-describedby={titleError ? "note-title-help note-title-error" : "note-title-help"} placeholder="Untitled"/>
+        <input id="note-title" name="title" className="note-title-input" value={draft.title} maxLength={MAX_TITLE_CODE_POINTS * 2} onChange={(event) => updateDraft({ ...draftRef.current, title: event.target.value })} aria-invalid={titleError} aria-describedby={titleError ? "note-title-help note-title-error" : "note-title-help"} placeholder="Untitled"/>
         <div id="note-title-help" className="note-field-meta"><span>Leave blank to show “Untitled”</span><span>{titleCodePoints}/{MAX_TITLE_CODE_POINTS} characters</span></div>
         {titleError && <p id="note-title-error" className="note-field-error" role="alert">Title is too long or contains a character the database cannot store.</p>}
 
         <label className="note-title-label note-body-label" htmlFor="note-body">Markdown</label>
-        <textarea id="note-body" className="note-body-input" value={draft.body} onChange={(event) => updateDraft({ ...draftRef.current, body: event.target.value })} aria-invalid={bodyError} aria-describedby={bodyError ? "note-body-help note-body-error" : "note-body-help"} placeholder={'# A new idea\n\nStart writing in Markdown…'} spellCheck autoCapitalize="sentences"/>
+        <textarea id="note-body" name="body" className="note-body-input" value={draft.body} onChange={(event) => updateDraft({ ...draftRef.current, body: event.target.value })} aria-invalid={bodyError} aria-describedby={bodyError ? "note-body-help note-body-error" : "note-body-help"} placeholder={'# A new idea\n\nStart writing in Markdown…'} spellCheck autoCapitalize="sentences"/>
         <div id="note-body-help" className="note-field-meta"><span>Markdown source</span><span>{bodyBytes.toLocaleString()} / {MAX_BODY_BYTES.toLocaleString()} bytes</span></div>
         {bodyError && <p id="note-body-error" className="note-field-error" role="alert">The note exceeds the 256 KiB limit or contains a character the database cannot store.</p>}
 

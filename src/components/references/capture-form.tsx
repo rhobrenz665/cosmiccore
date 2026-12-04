@@ -17,8 +17,8 @@ type SavedReference = {
   collectionId: string | null; tagIds: string[];
 };
 
-export function ReferenceCaptureForm({ collections, tags, first, reference }: {
-  collections: Choice[]; tags: Choice[]; first?: boolean; reference?: SavedReference;
+export function ReferenceCaptureForm({ collections, tags, first, reference, secondaryTrigger = false }: {
+  collections: Choice[]; tags: Choice[]; first?: boolean; reference?: SavedReference; secondaryTrigger?: boolean;
 }) {
   const router = useRouter();
   const id = useId();
@@ -89,7 +89,7 @@ export function ReferenceCaptureForm({ collections, tags, first, reference }: {
 
   return (
     <Sheet open={open} onOpenChange={openForm}>
-      <SheetTrigger render={<Button ref={trigger} size="lg" />}>
+      <SheetTrigger render={<Button ref={trigger} size="lg" variant={secondaryTrigger ? "outline" : "default"} />}>
         {reference ? <Pencil aria-hidden="true" /> : <Plus aria-hidden="true" />}{reference ? "Edit reference" : first ? "Save your first reference" : "Add reference"}
       </SheetTrigger>
       <SheetContent
@@ -97,7 +97,7 @@ export function ReferenceCaptureForm({ collections, tags, first, reference }: {
         showCloseButton={false}
         initialFocus={urlInput}
         finalFocus={trigger}
-        className="max-h-[90dvh] overflow-y-auto rounded-t-2xl p-5 motion-reduce:transition-none sm:top-1/2 sm:data-[side=bottom]:right-auto sm:data-[side=bottom]:bottom-auto sm:data-[side=bottom]:left-1/2 sm:w-[min(36rem,calc(100vw-3rem))] sm:-translate-1/2 sm:data-[side=bottom]:data-starting-style:-translate-y-1/2 sm:data-[side=bottom]:data-ending-style:-translate-y-1/2 sm:rounded-2xl sm:border sm:p-6"
+        className="max-h-[90dvh] overscroll-contain overflow-y-auto rounded-t-2xl p-5 motion-reduce:transition-none sm:top-1/2 sm:data-[side=bottom]:right-auto sm:data-[side=bottom]:bottom-auto sm:data-[side=bottom]:left-1/2 sm:w-[min(36rem,calc(100vw-3rem))] sm:-translate-1/2 sm:data-[side=bottom]:data-starting-style:-translate-y-1/2 sm:data-[side=bottom]:data-ending-style:-translate-y-1/2 sm:rounded-2xl sm:border sm:p-6"
       >
         <div>
           <SheetTitle className="text-xl">{reference ? "Edit reference" : "Add reference"}</SheetTitle>
@@ -107,20 +107,20 @@ export function ReferenceCaptureForm({ collections, tags, first, reference }: {
           <fieldset disabled={busy || uncertain} className="min-w-0 space-y-4">
             <label className="block space-y-1.5">
               <span className="font-medium">Website URL</span>
-              <input ref={urlInput} className={inputClass} type="text" inputMode="url" autoComplete="url" required placeholder="https://example.com" value={url} onChange={(event) => setUrl(event.target.value)} aria-invalid={feedback?.field === "url"} aria-describedby={feedback?.field === "url" ? id : undefined} />
+              <input ref={urlInput} className={inputClass} type="text" name="url" spellCheck={false} autoCapitalize="none" inputMode="url" autoComplete="url" required placeholder="https://example.com" value={url} onChange={(event) => setUrl(event.target.value)} aria-invalid={feedback?.field === "url"} aria-describedby={feedback?.field === "url" ? id : undefined} />
             </label>
             <label className="block space-y-1.5">
               <span className="font-medium">Title</span>
-              <input className={inputClass} required value={title} onChange={(event) => setTitle(event.target.value)} aria-invalid={feedback?.field === "title"} aria-describedby={feedback?.field === "title" ? id : undefined} />
+              <input className={inputClass} name="title" required value={title} onChange={(event) => setTitle(event.target.value)} aria-invalid={feedback?.field === "title"} aria-describedby={feedback?.field === "title" ? id : undefined} />
             </label>
             <label className="block space-y-1.5">
               <span className="font-medium">Description <span className="font-normal text-muted-foreground">(optional)</span></span>
-              <textarea className={inputClass} rows={3} value={description} onChange={(event) => setDescription(event.target.value)} aria-invalid={feedback?.field === "description"} aria-describedby={feedback?.field === "description" ? id : undefined} />
+              <textarea className={inputClass} rows={3} name="description" value={description} onChange={(event) => setDescription(event.target.value)} aria-invalid={feedback?.field === "description"} aria-describedby={feedback?.field === "description" ? id : undefined} />
             </label>
             {collections.length > 0 && (
               <label className="block space-y-1.5">
                 <span className="font-medium">Collection</span>
-                <select className={inputClass} value={collectionId} onChange={(event) => setCollectionId(event.target.value)} aria-invalid={feedback?.field === "collectionId"} aria-describedby={feedback?.field === "collectionId" ? id : undefined}>
+                <select className={inputClass} name="collectionId" value={collectionId} onChange={(event) => setCollectionId(event.target.value)} aria-invalid={feedback?.field === "collectionId"} aria-describedby={feedback?.field === "collectionId" ? id : undefined}>
                   <option value="">No collection</option>
                   {collections.map((choice) => <option key={choice.id} value={choice.id}>{choice.displayName}</option>)}
                 </select>

@@ -27,7 +27,7 @@ export function Shell({ children, user }: { children: React.ReactNode; user: She
   return <div className="shell">
     <a className="skip-link" href="#main-content">Skip to content</a>
     <aside className="sidebar" aria-label="Workspace navigation">
-      <Link href="/" className="brand"><BrandMark/><span>CosmicCore</span></Link>
+      <Link href="/" className="brand" aria-label="CosmicCore home"><BrandMark/><span>CosmicCore</span></Link>
       <div className="sidebar-body">
         <p className="nav-caption">WORKSPACE</p>
         <nav aria-label="Primary">{primaryNavigation.map(item => <NavLink key={item.href} item={item} active={isActive(item.href)}/>)}</nav>
